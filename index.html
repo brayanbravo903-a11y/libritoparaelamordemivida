@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti, mi pingüinita</title>
+  <style>
+    :root {
+      --bg1: #2a3646;
+      --paper: #f7f3ec;
+      --ink: #2b3340;
+      --muted: #6c7787;
+      --accent: #7a8fa8;
+      --silver: #dde6f0;
+      --warm: #e6cbb0;
+      --rose: #cf8a9e;
+      --wa: #2f9e68;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at 28% 14%, #485b73 0%, var(--bg1) 58%, #1d2633 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px 14px 38px;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--silver);
+      box-shadow: 0 0 10px rgba(221, 230, 240, 0.45);
+      opacity: 0;
+      animation: twinkle var(--d, 5.4s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    .sparkle.warm {
+      background: var(--warm);
+      box-shadow: 0 0 12px rgba(230, 203, 176, 0.5);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: translateY(0) scale(0.6); }
+      50% { opacity: 0.55; transform: translateY(-5px) scale(1.1); }
+    }
+
+    .book-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 590px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(247, 243, 236, 0.86);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(247, 243, 236, 0.28);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .dot.active {
+      background: var(--warm);
+      transform: scale(1.25);
+    }
+
+    .page {
+      position: relative;
+      background: var(--paper);
+      border-radius: 22px;
+      padding: 20px 18px 24px;
+      min-height: 460px;
+      box-shadow: 0 22px 54px rgba(15, 22, 32, 0.36), inset 10px 0 18px -14px rgba(43, 51, 64, 0.22);
+      border: 1px solid rgba(221, 230, 240, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      touch-action: pan-y;
+    }
+
+    .page.turn {
+      animation: pageTurn 0.38s ease;
+    }
+
+    @keyframes pageTurn {
+      0% { opacity: 0.25; transform: translateX(12px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Escenario 2.5D / 3D suave */
+    .scene-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin: 0 0 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #dfe8f2 0%, #eef2f7 56%, #f7f3ec 100%);
+      border: 1px solid rgba(122, 143, 168, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 24px rgba(36, 45, 59, 0.1);
+    }
+
+    .scene-stage svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+    }
+
+    .anim-float {
+      animation: float3d 4.2s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .anim-float-slow {
+      animation: float3d 5.4s ease-in-out 0.9s infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .anim-cloud {
+      animation: driftCloud 12s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .anim-pulse {
+      animation: pulseGlow 3s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .anim-rain {
+      animation: rainFall 2.4s linear infinite;
+    }
+
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes driftCloud {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(9px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.5; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    @keyframes rainFall {
+      0% { transform: translate(-4px, -16px); opacity: 0; }
+      25% { opacity: 0.45; }
+      100% { transform: translate(-14px, 120px); opacity: 0; }
+    }
+
+    .chapter {
+      font-family: system-ui, sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h1, h2 {
+      margin: 0 0 12px;
+      color: #242d3b;
+      line-height: 1.24;
+    }
+
+    h1 { font-size: 1.62rem; }
+    h2 { font-size: 1.26rem; }
+
+    .body-text p {
+      margin: 0 0 13px;
+      font-size: 1.02rem;
+      line-height: 1.78;
+    }
+
+    .note-box {
+      margin: 14px 0 6px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ebf0f5, #f6efe8);
+      border: 1px solid rgba(122, 143, 168, 0.32);
+      cursor: pointer;
+    }
+
+    .note-box .label {
+      font-family: system-ui, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #415368;
+    }
+
+    .note-box .secret {
+      display: none;
+      margin-top: 8px;
+      font-style: italic;
+      color: #323c4a;
+      line-height: 1.6;
+    }
+
+    .note-box.open .secret { display: block; }
+
+    .smile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #eeeae3;
+      font-family: system-ui, sans-serif;
+      font-size: 0.84rem;
+      color: #425062;
+    }
+
+    .btn-spark {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #38495e;
+      color: #f7f3ec;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .reactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .chip {
+      font-family: system-ui, sans-serif;
+      border: 1px solid #cdd5df;
+      background: #faf8f5;
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: #38495e;
+      color: #f7f3ec;
+      border-color: #38495e;
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      font-family: system-ui, sans-serif;
+    }
+
+    button.nav-btn {
+      flex: 1;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #e6eaef;
+      color: #2b3340;
+    }
+
+    button.nav-btn.primary {
+      background: #38495e;
+      color: #f7f3ec;
+    }
+
+    button.nav-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    .btn-wa {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: var(--wa);
+      color: #fff;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .page-foot {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px dashed #d3dae3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: system-ui, sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .link-reset {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 0;
+    }
+
+    .burst {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.15rem;
+      z-index: 50;
+      animation: floatUp 0.95s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -58px) scale(1.3); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sparkle, .page.turn, .burst, .anim-float, .anim-float-slow, .anim-cloud, .anim-pulse, .anim-rain {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <div class="book-shell">
+    <div class="topbar">
+      <span id="pageCounter">Página 1 de 6</span>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <main class="page" id="page">
+      <div id="pageContent"></div>
+
+      <div>
+        <div class="nav">
+          <button class="nav-btn" id="prevBtn" onclick="go(-1)">← Anterior</button>
+          <button class="nav-btn primary" id="nextBtn" onclick="go(1)">Siguiente →</button>
+        </div>
+        <div class="page-foot">
+          <span>Léelo a tu ritmo, sin prisa</span>
+          <button class="link-reset" onclick="resetBook()">Volver al inicio</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const KEY = "librito_pinguinita_3d_v1";
+    const REACTIONS = [
+      "Necesito procesar",
+      "Me dolió, pero sonreí tantito",
+      "Te escucho cuando esté lista",
+      "Hablemos con calma"
+    ];
+
+    const PAGES = [
+      {
+        chapter: "Página I",
+        scene: "p1",
+        title: "Amor, discúlpame",
+        paragraphs: [
+          "Amor, discúlpame por comportarme así tanto tiempo. No creía que las pequeñas cosas hicieran la diferencia: que un mensaje, una flor, un dulce, un simple detalle, cambiaría tanto la forma de nosotros.",
+          "Yo creía que todo era regalo grande en fechas especiales. Sé que tal vez ya es tarde y no hay mucho que hacer, pero quiero empezar, no por obligación."
+        ],
+        noteLabel: "🕯️ Nota en voz baja",
+        noteText: "Me di cuenta de que todo se siente; tanto lo bueno como lo malo se queda grabado, no en la mente, sino en el corazón."
+      },
+      {
+        chapter: "Página II",
+        scene: "p2",
+        title: "Lo que no supe ver",
+        paragraphs: [
+          "Te pido disculpas por todas las veces que te lastimé o te hice sentir mal, por mis acciones, actitudes o palabras. Nunca ha sido mi intención lastimarte; siempre he querido amarte y cuidarte.",
+          "Sé que no crees que pueda hacerlo, pero quiero amarte y cuidarte: que aunque sea un pequeño detalle, sea con amor, sin que tenga que haber una fecha en un calendario o un horario marcado."
+        ]
+      },
+      {
+        chapter: "Página III",
+        scene: "p3",
+        title: "El tiempo y el silencio",
+        paragraphs: [
+          "No sabía que el tiempo guardaba todo y no se olvidaba, se iba acumulando. Quiero empezar desde cero.",
+          "Te quiero pedir disculpas por las veces que mis palabras sobraron y a veces faltaron, por cuando mi silencio era más de palabras malas que buenas, y por esas veces que no supe comportarme."
+        ],
+        noteLabel: "✨ Detallito para soltar el nudo",
+        noteText: "No escribo esto para que se olvide; reconozco que me equivoqué en todo."
+      },
+      {
+        chapter: "Página IV",
+        scene: "p4",
+        title: "Sin excusas",
+        paragraphs: [
+          "Es muy fácil justificarme por esas veces que te lastimé; hoy no quiero hacerlo. En esas veces que pude cambiarlo con un simple cambio de actitud o pensar dos veces las cosas, te agradezco por el tiempo que nos tuvimos y la paciencia que me tuviste.",
+          "Entiendo si no quieres responder rápido, si quieres tu espacio o si hay molestia. Tu tiempo importa y no quiero presionarte; cuando tú estés lista, yo voy a estar al pendiente, listo para amarte."
+        ]
+      },
+      {
+        chapter: "Página V",
+        scene: "p5",
+        title: "Acepto mi error",
+        paragraphs: [
+          "Sé que estamos ocupados, tenemos nuestras cosas y estamos metidos en nuestros asuntos, pero eso no justifica las faltas de atención, las malas actitudes, las malas caras ni las contestaciones secas por parte de los dos.",
+          "Me arrepiento por haberte hecho dudar con actitudes mías. No hay excusa que borre todo lo que te hice sentir; acepto mi error, lo reconozco, por motivos que lastimaron tu corazón."
+        ]
+      },
+      {
+        chapter: "Cierre",
+        scene: "p6",
+        title: "Mi pingüinita hermosa",
+        paragraphs: [
+          "A pesar de eso, quiero decirte que te amo infinitamente. Mi amor no se va en una pelea o un mal momento; amo los momentos que hemos construido y la historia que hemos tenido.",
+          "Por eso te lo digo claro y directo: no pienso dejarte ir. Eres mía y lo vas a seguir siendo día y noche, por toda la vida. No te voy a presionar a que lo leas, pero te amo mucho, mucho, mucho, mucho, mucho, mi pingüinita hermosa 💗."
+        ],
+        isEnd: true
+      }
+    ];
+
+    let state = loadState();
+    let current = Math.min(Math.max(state.page || 0, 0), PAGES.length - 1);
+    let touchStartX = 0;
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+    }
+    function saveState() {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+
+    const sparklesEl = document.getElementById("sparkles");
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement("span");
+      s.className = "sparkle" + (i % 4 === 0 ? " warm" : "");
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.setProperty("--d", (4.8 + Math.random() * 4).toFixed(1) + "s");
+      s.style.setProperty("--delay", (Math.random() * 5).toFixed(1) + "s");
+      sparklesEl.appendChild(s);
+    }
+
+    function spawnBurst(x, y, glyph = "💗") {
+      const b = document.createElement("span");
+      b.className = "burst";
+      b.textContent = glyph;
+      b.style.left = (x || window.innerWidth / 2) + "px";
+      b.style.top = (y || window.innerHeight / 2) + "px";
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 980);
+    }
+
+    function defs3D() {
+      return `
+        <defs>
+          <radialGradient id="penguinBody" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#5d7391"/>
+            <stop offset="65%" stop-color="#38495e"/>
+            <stop offset="100%" stop-color="#222d3b"/>
+          </radialGradient>
+          <radialGradient id="bellyGlow" cx="45%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#e5ebf2"/>
+          </radialGradient>
+          <linearGradient id="hillBack" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#cad6e4"/>
+            <stop offset="100%" stop-color="#e5ecf3"/>
+          </linearGradient>
+          <linearGradient id="hillFront" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#edf2f7"/>
+            <stop offset="100%" stop-color="#f7f3ec"/>
+          </linearGradient>
+          <radialGradient id="skinBoy" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#c69676"/>
+            <stop offset="100%" stop-color="#96694c"/>
+          </radialGradient>
+          <radialGradient id="skinGirl" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fff0e6"/>
+            <stop offset="100%" stop-color="#e8c8b8"/>
+          </radialGradient>
+          <filter id="softShadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#243040" flood-opacity="0.18"/>
+          </filter>
+        </defs>
+      `;
+    }
+
+    function backdrop3D(rainy = true) {
+      const rain = rainy
+        ? `<g class="anim-rain" stroke="#9ab0c7" stroke-width="1.2" stroke-linecap="round" opacity="0.45">
+             <line x1="65" y1="22" x2="55" y2="42"/>
+             <line x1="145" y1="12" x2="135" y2="32"/>
+             <line x1="255" y1="18" x2="245" y2="38"/>
+             <line x1="348" y1="26" x2="338" y2="46"/>
+           </g>`
+        : "";
+      return `
+        <g class="anim-cloud" fill="#ffffff" opacity="0.65">
+          <ellipse cx="95" cy="36" rx="34" ry="12"/>
+          <ellipse cx="325" cy="32" rx="38" ry="13"/>
+        </g>
+        ${rain}
+        <path d="M0 142 Q105 112 210 138 T420 130 L420 210 L0 210 Z" fill="url(#hillBack)"/>
+        <path d="M0 162 Q130 142 250 160 T420 154 L420 210 L0 210 Z" fill="url(#hillFront)"/>
+      `;
+    }
+
+    function heart3D(x, y, s = 1, fill = "#cf8a9e") {
+      return `
+        <g class="anim-pulse" transform="translate(${x}, ${y}) scale(${s})" filter="url(#softShadow)">
+          <path d="M0 -5 C0 -14, -13 -15, -13 -5 C-13 3, 0 10, 0 16 C0 10, 13 3, 13 -5 C13 -15, 0 -14, 0 -5 Z" fill="${fill}"/>
+        </g>
+      `;
+    }
+
+    function penguin3D(x, y, flip = false, mode = "sad") {
+      const hug = mode === "hug";
+      const sad = mode === "sad";
+      const brow = hug
+        ? `<path d="M-8 -18 Q0 -23 8 -18" stroke="#f7f3ec" stroke-width="1.6" fill="none" stroke-linecap="round"/>`
+        : sad
+          ? `<path d="M-11 -18 L3 -23" stroke="#f7f3ec" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
+          : `<path d="M-8 -19 Q0 -22 8 -19" stroke="#f7f3ec" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+      return `
+        <g class="anim-float" transform="translate(${x}, ${y})" filter="url(#softShadow)">
+          <ellipse cx="0" cy="44" rx="24" ry="6" fill="rgba(36,48,64,0.18)"/>
+          <ellipse cx="0" cy="8" rx="23" ry="34" fill="url(#penguinBody)"/>
+          <ellipse cx="${flip ? -5 : 5}" cy="12" rx="13" ry="23" fill="url(#bellyGlow)"/>
+          <circle cx="0" cy="-21" r="16" fill="url(#penguinBody)"/>
+          ${brow}
+          <circle cx="${flip ? -6 : 6}" cy="-19" r="2.6" fill="#fff"/>
+          <circle cx="${flip ? -5.3 : 5.3}" cy="-19.8" r="1" fill="#222d3b"/>
+          <polygon points="${flip ? "-16,-17 -26,-13.5 -16,-10" : "16,-17 26,-13.5 16,-10"}" fill="#e6b88a"/>
+          <ellipse cx="${hug ? (flip ? -16 : 16) : (flip ? -22 : 22)}" cy="8" rx="11" ry="6" transform="rotate(${hug ? (flip ? -38 : 38) : (flip ? 18 : -18)} ${hug ? (flip ? -16 : 16) : (flip ? -22 : 22)} 8)" fill="url(#penguinBody)"/>
+          <ellipse cx="-8" cy="41" rx="7" ry="4" fill="#e6b88a"/>
+          <ellipse cx="8" cy="41" rx="7" ry="4" fill="#e6b88a"/>
+        </g>
+      `;
+    }
+
+    function boy3D(x, y, smile = true) {
+      return `
+        <g class="anim-float-slow" transform="translate(${x}, ${y})" filter="url(#softShadow)">
+          <ellipse cx="0" cy="34" rx="17" ry="4.5" fill="rgba(36,48,64,0.14)"/>
+          <rect x="-11" y="2" width="22" height="24" rx="9" fill="#5e7794"/>
+          <circle cx="0" cy="-13" r="14" fill="url(#skinBoy)"/>
+          <circle cx="-10" cy="-24" r="6" fill="#332b27"/>
+          <circle cx="-2" cy="-27" r="6.8" fill="#332b27"/>
+          <circle cx="6" cy="-25" r="6.4" fill="#332b27"/>
+          <circle cx="12" cy="-20" r="5.5" fill="#332b27"/>
+          <circle cx="-4.8" cy="-13" r="1.8" fill="#2b3340"/>
+          <circle cx="4.8" cy="-13" r="1.8" fill="#2b3340"/>
+          ${smile
+            ? `<path d="M-4.5 -6 Q0 -2 4.5 -6" stroke="#2b3340" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
+            : `<line x1="-4" y1="-6" x2="4" y2="-6" stroke="#2b3340" stroke-width="1.8" stroke-linecap="round"/>`}
+        </g>
+      `;
+    }
+
+    function girl3D(x, y, smile = true) {
+      return `
+        <g class="anim-float-slow" transform="translate(${x}, ${y})" filter="url(#softShadow)">
+          <ellipse cx="0" cy="34" rx="17" ry="4.5" fill="rgba(36,48,64,0.14)"/>
+          <path d="M-15 -22 L15 -22 L18 19 L-18 19 Z" fill="#ebd194"/>
+          <path d="M-11 4 L11 4 L15 26 L-15 26 Z" fill="#d893a8"/>
+          <circle cx="0" cy="-13" r="13.5" fill="url(#skinGirl)"/>
+          <path d="M-14 -17 Q0 -29 14 -17 L14 -12 Q0 -19 -14 -12 Z" fill="#ebd194"/>
+          <circle cx="-4.8" cy="-13" r="1.8" fill="#2b3340"/>
+          <circle cx="4.8" cy="-13" r="1.8" fill="#2b3340"/>
+          ${smile
+            ? `<path d="M-4.5 -6 Q0 -2 4.5 -6" stroke="#2b3340" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
+            : `<line x1="-4" y1="-6" x2="4" y2="-6" stroke="#2b3340" stroke-width="1.8" stroke-linecap="round"/>`}
+        </g>
+      `;
+    }
+
+    function cat3D(x, y, fill, flip = false) {
+      const d = flip ? -1 : 1;
+      return `
+        <g class="anim-float" transform="translate(${x}, ${y})" filter="url(#softShadow)">
+          <path d="M${-9 * d} 4 Q${-20 * d} -6 ${-17 * d} -18" stroke="${fill}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="0" cy="6" rx="12" ry="9.5" fill="${fill}"/>
+          <circle cx="0" cy="-6" r="9" fill="${fill}"/>
+          <polygon points="-8,-10 -9.5,-18 -3,-13" fill="${fill}"/>
+          <polygon points="8,-10 9.5,-18 3,-13" fill="${fill}"/>
+          <circle cx="-3.2" cy="-7" r="1.5" fill="#fff"/>
+          <circle cx="3.2" cy="-7" r="1.5" fill="#fff"/>
+        </g>
+      `;
+    }
+
+    function snoopy3D(x, y) {
+      return `
+        <g class="anim-float-slow" transform="translate(${x}, ${y})" filter="url(#softShadow)">
+          <ellipse cx="0" cy="6" rx="16" ry="9" fill="#ffffff" stroke="#3b4c63" stroke-width="1.5"/>
+          <circle cx="15" cy="0" r="8" fill="#ffffff" stroke="#3b4c63" stroke-width="1.5"/>
+          <path d="M21 0 L31 1.5 L21 4.5 Z" fill="#ffffff" stroke="#3b4c63" stroke-width="1.4"/>
+          <ellipse cx="10" cy="4" rx="4.8" ry="8" transform="rotate(-18 10 4)" fill="#3b4c63"/>
+          <circle cx="18" cy="-2" r="1.6" fill="#3b4c63"/>
+        </g>
+      `;
+    }
+
+    function myMelody3D(x, y) {
+      return `
+        <g class="anim-float-slow" transform="translate(${x}, ${y})" filter="url(#softShadow)">
+          <ellipse cx="-16" cy="10" rx="6" ry="15" transform="rotate(14 -16 10)" fill="#ebd0da" stroke="#3b4c63" stroke-width="1.4"/>
+          <ellipse cx="16" cy="10" rx="6" ry="15" transform="rotate(-14 16 10)" fill="#ebd0da" stroke="#3b4c63" stroke-width="1.4"/>
+          <circle cx="0" cy="2" r="15.5" fill="#ebd0da" stroke="#3b4c63" stroke-width="1.4"/>
+          <ellipse cx="0" cy="5" rx="11.5" ry="9.2" fill="#fffaf7"/>
+          <circle cx="-4.8" cy="3.5" r="1.8" fill="#3b4c63"/>
+          <circle cx="4.8" cy="3.5" r="1.8" fill="#3b4c63"/>
+          <circle cx="9.5" cy="-9.5" r="4.2" fill="#f7e8b5" stroke="#cf8a9e" stroke-width="1.2"/>
+        </g>
+      `;
+    }
+
+    function renderScene(scene) {
+      let layer = "";
+      if (scene === "p1") {
+        layer = `
+          ${backdrop3D(true)}
+          ${snoopy3D(64, 58)}
+          ${penguin3D(142, 134, false, "sad")}
+          <path class="anim-pulse" d="M210 92 Q204 102 210 112 Q216 102 210 92 Z" fill="#8ca2ba"/>
+          ${penguin3D(278, 134, true, "sad")}
+          ${cat3D(364, 156, "#475363", true)}
+        `;
+      } else if (scene === "p2") {
+        layer = `
+          ${backdrop3D(true)}
+          ${boy3D(66, 146, false)}
+          ${penguin3D(168, 134, false, "sad")}
+          ${heart3D(210, 86, 0.72, "#cf8a9e")}
+          ${penguin3D(254, 134, true, "soft")}
+          ${myMelody3D(356, 62)}
+        `;
+      } else if (scene === "p3") {
+        layer = `
+          ${backdrop3D(true)}
+          ${cat3D(58, 156, "#cfc2b5", false)}
+          ${penguin3D(174, 134, false, "soft")}
+          ${heart3D(210, 68, 0.85, "#e6cbb0")}
+          ${penguin3D(246, 134, true, "soft")}
+          ${girl3D(354, 146, true)}
+        `;
+      } else if (scene === "p4") {
+        layer = `
+          ${backdrop3D(false)}
+          ${snoopy3D(68, 60)}
+          ${penguin3D(180, 134, false, "soft")}
+          ${heart3D(210, 76, 0.92, "#cf8a9e")}
+          ${penguin3D(240, 134, true, "soft")}
+          ${cat3D(356, 156, "#dfa27d", true)}
+        `;
+      } else if (scene === "p5") {
+        layer = `
+          ${backdrop3D(false)}
+          ${boy3D(64, 146, true)}
+          ${penguin3D(186, 134, false, "soft")}
+          ${heart3D(210, 62, 1.0, "#cf8a9e")}
+          ${penguin3D(234, 134, true, "soft")}
+          ${myMelody3D(356, 62)}
+        `;
+      } else {
+        layer = `
+          ${backdrop3D(false)}
+          ${snoopy3D(62, 56)}
+          ${myMelody3D(358, 56)}
+          ${boy3D(74, 148, true)}
+          ${penguin3D(194, 134, false, "hug")}
+          ${penguin3D(226, 134, true, "hug")}
+          ${heart3D(210, 66, 1.15, "#cf8a9e")}
+          ${girl3D(346, 148, true)}
+        `;
+      }
+
+      return `
+        <div class="scene-stage" aria-hidden="true">
+          <svg viewBox="0 0 420 210">
+            ${defs3D()}
+            ${layer}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderDots() {
+      const dots = document.getElementById("dots");
+      dots.innerHTML = "";
+      PAGES.forEach((_, idx) => {
+        const b = document.createElement("button");
+        b.className = "dot" + (idx === current ? " active" : "");
+        b.setAttribute("aria-label", `Ir a página ${idx + 1}`);
+        b.onclick = () => goTo(idx);
+        dots.appendChild(b);
+      });
+    }
+
+    function renderPage(animate = false) {
+      const p = PAGES[current];
+      const pageEl = document.getElementById("page");
+      const content = document.getElementById("pageContent");
+
+      if (animate) {
+        pageEl.classList.remove("turn");
+        void pageEl.offsetWidth;
+        pageEl.classList.add("turn");
+      }
+
+      const heading = current === 0 ? `<h1>${p.title}</h1>` : `<h2>${p.title}</h2>`;
+      const paras = p.paragraphs.map((t) => `<p>${t}</p>`).join("");
+      const noteOpen = Boolean(state[`note_${current}`]);
+      const noteHtml = p.noteText
+        ? `<div class="note-box ${noteOpen ? "open" : ""}" onclick="toggleNote(event, ${current})">
+             <div class="label">${p.noteLabel || "🕯️ Nota"}</div>
+             <div class="secret">${p.noteText}</div>
+           </div>`
+        : "";
+
+      const sparksCount = state.sparks || 0;
+      const endHtml = p.isEnd
+        ? `<div class="smile-row">
+             <span>Chispas de tregua: <strong id="sparkCount">${sparksCount}</strong></span>
+             <button type="button" class="btn-spark" onclick="addSpark(event)">Soltar destello 💗</button>
+           </div>
+           <div class="reactions">
+             ${REACTIONS.map((r) => `<button type="button" class="chip ${state.reaction === r ? "active" : ""}" onclick="pickReaction('${r.replace(/'/g, "\\'")}')">${r}</button>`).join("")}
+           </div>
+           <button type="button" class="btn-wa" onclick="sendWhatsApp()">Escribirte por WhatsApp</button>`
+        : "";
+
+      content.innerHTML = `
+        ${renderScene(p.scene || "p2")}
+        <div class="chapter">${p.chapter}</div>
+        ${heading}
+        <div class="body-text">${paras}</div>
+        ${noteHtml}
+        ${endHtml}
+      `;
+
+      document.getElementById("pageCounter").textContent = `Página ${current + 1} de ${PAGES.length}`;
+      document.getElementById("prevBtn").disabled = current === 0;
+      document.getElementById("nextBtn").disabled = current === PAGES.length - 1;
+
+      state.page = current;
+      saveState();
+      renderDots();
+    }
+
+    function toggleNote(e, idx) {
+      const key = `note_${idx}`;
+      state[key] = !state[key];
+      saveState();
+      spawnBurst(e.clientX, e.clientY, state[key] ? "✨" : "🕯️");
+      renderPage(false);
+    }
+
+    function addSpark(e) {
+      state.sparks = (state.sparks || 0) + 1;
+      saveState();
+      spawnBurst(e.clientX, e.clientY, "💗");
+      const el = document.getElementById("sparkCount");
+      if (el) el.textContent = state.sparks;
+    }
+
+    function pickReaction(r) {
+      state.reaction = r;
+      saveState();
+      renderPage(false);
+    }
+
+    function goTo(idx) {
+      current = Math.min(Math.max(idx, 0), PAGES.length - 1);
+      renderPage(true);
+    }
+
+    function go(delta) {
+      goTo(current + delta);
+    }
+
+    function sendWhatsApp() {
+      const parts = [];
+      if (state.reaction) parts.push(`"${state.reaction}"`);
+      if (state.sparks) parts.push(`${state.sparks} destello(s)`);
+      const extra = parts.length ? ` — ${parts.join(" · ")}` : "";
+      const text = encodeURIComponent(`Ya leí tu librito, mi pingüino${extra}`);
+      window.open(`https://wa.me/?text=${text}`, "_blank", "noopener");
+    }
+
+    function resetBook() {
+      state = {};
+      saveState();
+      current = 0;
+      renderPage(true);
+    }
+
+    const pageEl = document.getElementById("page");
+    pageEl.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    pageEl.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 55) go(diff < 0 ? 1 : -1);
+    }, { passive: true });
+
+    renderPage(false);
+  </script>
+</body>
+</html>
